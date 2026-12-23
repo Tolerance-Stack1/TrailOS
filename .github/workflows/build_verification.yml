@@ -1,0 +1,69 @@
+name: TrailOS Build Verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+          cache-disabled: true
+
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
+
+      - name: Build TrailOS from source
+        run: |
+          export TRAILOS_PREVIEW_KEYSTORE="$RUNNER_TEMP/test.keystore"
+          bash build.sh
+
+      - name: List dependencies
+        run: gradle dependencies --configuration previewDebugRuntimeClasspath
+
+      - name: Download original release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.0 \
+            --pattern "TrailOS-v1.0.0.apk" \
+            --dir "$RUNNER_TEMP"
+
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fresh installation tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          script: |
+            adb install "$RUNNER_TEMP/TrailOS-v1.0.0.apk"
+            adb shell am start -W -n com.trailos.dashboard.preview/com.trailos.dashboard.MainActivity
+            sleep 15
+            adb shell pidof com.trailos.dashboard.preview
+            adb uninstall com.trailos.dashboard.preview
+            adb install build/outputs/apk/preview/debug/*.apk
+            adb shell am start -W -n com.trailos.dashboard.preview/com.trailos.dashboard.MainActivity
+            sleep 15
+            adb shell pidof com.trailos.dashboard.preview
