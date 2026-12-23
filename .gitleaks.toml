@@ -1,0 +1,16 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Verified TrailOS public key fingerprints"
+condition = "AND"
+regexTarget = "secret"
+paths = ['''^docs/BUILD-VERIFICATION-v1\.0\.0\.txt$''']
+regexes = [
+    '''^59b205232f55ebe69368636cd30521230600c04c149df82b1fe851fd044891cd$''',
+    '''^a1379eec4fcf049e44d8380100dc717606207d7d$''',
+    '''^af2e1dd87539790a93322da7c39be69d$'''
+]
