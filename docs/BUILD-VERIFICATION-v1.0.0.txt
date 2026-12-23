@@ -1,0 +1,29 @@
+TRAILOS v1.0.0 BUILD VERIFICATION
+Automated tests: 262 assertions passed (232 inherited + 30 new).
+Original signing identity retained; same internal package; versionCode 17.
+Only AndroidManifest.xml and classes3.dex changed vs verified v0.9.0 APK.
+APK ZIP integrity, signature v2 and zip alignment verified.
+Hardware, emulator, and clean Gradle build not tested here.
+38e3d769c70fdaf48194420a0a0ee338325bfe220e33201f9bae67601530182c  ../TrailOS-v1.0.0.apk
+package: name='com.trailos.dashboard.preview' versionCode='17' versionName='1.0.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'28'
+targetSdkVersion:'33'
+application-label:'TrailOS'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=TrailOS Preview, O=TrailOS Test
+Signer #1 certificate SHA-256 digest: 1817af1d51e4059b7e6b61cd1f77c5ad23af73c4f75cedfe16ae0df4868136ab
+Signer #1 certificate SHA-1 digest: c724e5082b2a30ad6bfd8bccc436fa25bcc07af4
+Signer #1 certificate MD5 digest: 25362b1a60ffac2055d212dc56fc1a42
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 59b205232f55ebe69368636cd30521230600c04c149df82b1fe851fd044891cd
+Signer #1 public key SHA-1 digest: a1379eec4fcf049e44d8380100dc717606207d7d
+Signer #1 public key MD5 digest: af2e1dd87539790a93322da7c39be69d

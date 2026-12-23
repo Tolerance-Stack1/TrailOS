@@ -1,0 +1,24 @@
+# TrailOS Preview 0.7.2
+
+For the tested Hamilton Android 13 head unit in the 2016 Toyota 4Runner. This release continues the separately installed TrailOS Preview package, com.trailos.dashboard.preview (versionCode 14), using the prior Preview signer. Install over 0.7.1.1; do not uninstall first. The original TrailOS 0.6 installation is independent.
+
+## Changes
+- Display-only GPS interpolation between measured fixes (up to ~1 second, ~20 FPS marker refresh). Holds minor measured stationary drift and isolated implausible jumps, with reacquisition; no extrapolation, no change to the routing or GPX input measurements. Camera easing adjusted. Settings > Navigation > Smooth GPS display toggles the feature.
+- Navigate menu: search, favorites, recent destinations, save current location, save current route destination, offline maps. Favorites have editable names and categories (Home/Work/Camp/Trail etc), are sorted with Home and Work first, and can be shown on the map offline. Recent destinations are deduplicated and capped at 20; clear history independently. Favorites capped at 100. Stored only in the app's local preferences. Names, coordinates, keys and route data are absent from reports.
+- Offline maps: import Shortbread 1.x vector MBTiles from a copied file through Android's system file picker. The importer copies the file to private app storage, validates SQLite metadata and expected vector layers, checks storage, and selects it. Manage multiple imports; select one region at a time; remove a private copy without deleting the original. No hotspot bulk downloading. Automatic switch to selected local map when the network is not validated; "Always use local map" permits testing while online. Online style remains OpenFreeMap. The original local map style is simplified day/night, with roads, paths, land, water, buildings and labels. Glyphs are local (Noto Sans Regular; common Unicode ranges 0–2047, not full worldwide glyph coverage). No satellite imagery or terrain contours.
+
+## Obtaining map files
+Geofabrik's North Carolina experimental package was listed publicly but direct downloads returned HTTP 403 during development. Instead use https://extract.bbbike.org/?lang=en , draw a small Charlotte-area region, choose MBTiles in the Shortbread schema, enter a descriptive name and email, request extract, then download and unzip if necessary. Copy the actual .mbtiles file into e.g. Downloads/TrailOS Maps on the head unit. Shortbread providers: https://shortbread-tiles.org/download/ . Do not choose raw .osm.pbf, Mapsforge or raster files. No actual BBBike archive was available for on-device validation at build time.
+
+## Test while parked
+1. Install update over 0.7.1.1; check existing navigation key and Spotify.
+2. Navigate > Favorites / Recent: save location, category Home, edit and view; restart and confirm entries persist.
+3. Settings > Navigation > Offline maps (import / manage) > Import Shortbread .mbtiles file; locate the transferred file in Android picker. Allow enough free space for both source and imported copy. Select a map and turn Always use local map On.
+4. Check map roads, nearby names, pan/zoom and day/night. Disable hotspot and verify fresh GPS and map rendering, including after app restart. Test with the map area actually covered by the file. Map coverage outside the selected region is not guaranteed; select another region manually. If import or style fails, keep online map source for normal use.
+5. Switch Always use local map Off and reconnect; original online map should return.
+6. Run short familiar road navigation, compare marker motion with Smooth GPS on/off. Confirm instructions, ETA, rerouting, zoom, and Spotify behavior still work. Report Settings > System & Diagnostics > Map test and Navigation test.
+7. Note guidance may briefly pause during style switching; new route searches and recalculations need online OpenRouteService. Offline basemap is not offline navigation.
+
+## Build / license notes
+Incremental build recompiled all TrailOS-owned Java against Android 35, preserved previous third-party dex, resources and native MapLibre 11.8.0 binaries, updated manifest versions and added explicitly licensed glyph assets. Signature same as 0.7.1.1. Source ZIP does not include API keys or signing key. Full independent Gradle build not performed. On-device rendering, file-picker compatibility, and road performance not yet tested. Pure JVM tests are provided for geometry, routing parser, zoom, display interpolation, favorites and offline JSON structure.
+Map data attribution: OpenStreetMap contributors (ODbL), Shortbread schema. Online data OpenFreeMap / OpenMapTiles; OpenRouteService / HeiGIT routing. Font glyph assets from https://github.com/maplibre/demotiles/tree/gh-pages/font/Noto%20Sans%20Regular, SIL Open Font License 1.1 included locally.

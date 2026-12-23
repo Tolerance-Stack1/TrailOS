@@ -1,0 +1,47 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" >
+  <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="33"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+  <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
+  <uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
+  <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+  <queries>
+    <intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>
+    <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
+    <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/></intent>
+    <package android:name="com.zjinnova.zlink"/>
+    <package android:name="com.google.android.apps.maps"/>
+    <package android:name="com.waze"/>
+    <package android:name="com.spotify.music"/>
+    <package android:name="com.szchoiceway.btsuite"/>
+    <package android:name="com.szchoiceway.canbus2"/>
+    <package android:name="com.choiceway.dsp"/>
+    <package android:name="com.szchoiceway.radio"/>
+    <package android:name="com.szchoiceway.settings"/>
+    <package android:name="com.android.settings"/>
+    <package android:name="com.android.launcher3"/>
+    <package android:name="com.android.vending"/>
+    <package android:name="com.szchoiceway.eventcenter"/>
+    <package android:name="com.android.atslcarconsole"/>
+    <package android:name="com.szchoiceway.learn.key"/>
+    <package android:name="com.android.car"/>
+    <package android:name="com.android.car.updatable"/>
+  </queries>
+  <application android:label="TrailOS" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:usesCleartextTraffic="false">
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="landscape" android:resizeableActivity="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <activity android:name=".BluetoothTestActivity" android:exported="false" android:screenOrientation="landscape"/>
+    <activity-alias android:name=".OptionalHome" android:targetActivity=".MainActivity" android:label="TrailOS" android:enabled="false" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+    </activity-alias>
+    <service android:name=".MediaAccessService" android:label="TrailOS v1 media access" android:exported="false" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+      <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
+    </service>
+  </application>
+</manifest>

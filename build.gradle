@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+android {
+    namespace 'com.trailos.dashboard'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.trailos.dashboard'
+        minSdk 28
+        targetSdk 33
+        versionCode 17
+        versionName '1.0.0'
+        // Preview runs on the Qualcomm Hamilton, ARM32/64, and x86_64 test devices.
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64' }
+    }
+    flavorDimensions 'installation'
+    productFlavors {
+        preview {
+            dimension 'installation'
+            applicationIdSuffix '.preview'
+            resValue 'string', 'app_name', 'TrailOS'
+        }
+        dashboard {
+            dimension 'installation'
+            resValue 'string', 'app_name', 'TrailOS'
+        }
+    }
+    sourceSets { main { manifest.srcFile 'AndroidManifest.xml'; java.srcDirs = ['src']; assets.srcDirs = ['src/assets'] } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    signingConfigs {
+        localPreview {
+            storeFile file(System.getenv('TRAILOS_PREVIEW_KEYSTORE') ?: '../.trailos-build/preview.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.localPreview }
+        release { minifyEnabled false }
+    }
+    packaging { resources { excludes += ['META-INF/DEPENDENCIES']; merges += ['META-INF/LICENSE*','META-INF/NOTICE*'] } }
+}
+dependencies {
+    implementation 'org.maplibre.gl:android-sdk:11.8.0'
+}
