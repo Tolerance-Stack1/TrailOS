@@ -54,6 +54,9 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+          target: google_apis
+          disk-size: 2048M
+
       - name: Free disk space
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc
