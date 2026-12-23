@@ -1,0 +1,38 @@
+name: TrailOS Security Audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout complete history
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan for exposed credentials
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
+
+      - name: Verify release APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.0 \
+            --pattern "TrailOS-v1.0.0.apk" \
+            --dir "$RUNNER_TEMP"
+
+          cd "$RUNNER_TEMP"
+
+          echo "38e3d769c70fdaf48194420a0a0ee338325bfe220e33201f9bae67601530182c  TrailOS-v1.0.0.apk" \
+            | sha256sum -c
