@@ -11,39 +11,33 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Extract source code
         run: |
-          set -e
+          set -ex
+          ls -la
+
           ZIP="TrailOS-v1.0.0-GitHub-source.zip"
           TEMP=$(mktemp -d)
 
-          unzip -q "$ZIP" -d "$TEMP"
+          unzip -t "$ZIP"
+          unzip -o "$ZIP" -d "$TEMP"
 
-          SOURCE="$TEMP"
-          if [ ! -d "$SOURCE/app" ]; then
-            APP=$(find "$TEMP" -type d -name app -print -quit)
-            test -n "$APP"
-            SOURCE=$(dirname "$APP")
-          fi
-
-          test -d "$SOURCE/app"
+          find "$TEMP" -maxdepth 3 -type d
 
           rsync -av --ignore-existing \
             --exclude='.git' \
             --exclude='.github' \
             --exclude='README.md' \
-            "$SOURCE/" ./
+            "$TEMP/" ./
 
-          test -d app
           git add .
-          git rm "$ZIP"
+          git status --short
 
       - name: Commit source code
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Import TrailOS v1.0.0 source"
+          git commit -m "Import TrailOS source files"
           git push
