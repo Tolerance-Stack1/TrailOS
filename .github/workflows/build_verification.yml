@@ -54,6 +54,11 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc
+          df -h
+
       - name: Fresh installation tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
