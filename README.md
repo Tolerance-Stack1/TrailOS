@@ -62,10 +62,11 @@ licenses.
 
 ## Documentation
 
-- [Installation Guide](INSTALL.md)
-- [Privacy Policy](PRIVACY.md)
-- [Contributing](CONTRIBUTING.md)
-- [Third-Party Notices](THIRD_PARTY_NOTICES.md)
+- [Installation Guide](install.md)
+- [Privacy Policy](Privacy.md)
+- [Contributing](Contributing.md)
+- [Third-Party Notices](Third_party_notices.md)
+- [Third-Party Licenses](THIRD_PARTY_LICENSES.md)
 
 ## Downloads
 
