@@ -51,3 +51,22 @@ Online navigation requires an internet connection and a personal OpenRouteServic
 Configure and test TrailOS while parked.
 
 TrailOS is an independent project and is not affiliated with Toyota or Hamilton Motor Company.
+
+## License
+
+TrailOS is released under the MIT License.
+
+See [LICENSE](LICENSE) for details.
+Third-party components retain their respective
+licenses.
+
+## Documentation
+
+- [Installation Guide](INSTALL.md)
+- [Privacy Policy](PRIVACY.md)
+- [Contributing](CONTRIBUTING.md)
+- [Third-Party Notices](THIRD_PARTY_NOTICES.md)
+
+## Downloads
+
+[Download TrailOS v1.0.0](https://github.com/Tolerance-Stack1/TrailOS/releases/tag/v1.0.0)
